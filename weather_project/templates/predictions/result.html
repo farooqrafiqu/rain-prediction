@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Prediction Result</h2>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title">{{ result.location }}</h5>
+        <h6 class="card-subtitle mb-2 text-muted">{{ result.formatted_date|default:result.date }}</h6>
+        
+        {% if result.predictions %}
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Rain Probability (mm)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for pred in result.predictions %}
+                    <tr>
+                        <td>{{ pred.time }}</td>
+                        <td>{{ pred.rain_probability }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p class="text-danger">No prediction data available</p>
+        {% endif %}
+    </div>
+</div>
+<a href="{% url 'prediction' %}" class="btn btn-secondary mt-3">Back</a>
+{% endblock %}
